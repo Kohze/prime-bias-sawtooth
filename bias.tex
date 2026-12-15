@@ -1,0 +1,1050 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Smooth laws and extreme values for consecutive prime bias coefficients},pdfauthor={Robin Gounder and Samuel Schmidt},pdfkeywords={consecutive prime biases, Dedekind sums, Euler totient, sawtooth functions, quasianalyticity}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\e}{\mathrm e}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\ph}{\varphi}
+\newcommand{\imathrm}{\mathrm i}
+\newcommand{\ssum}{\mathop{\sum\nolimits^{*}}}
+\newcommand{\hh}{\widehat{\Z}}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\Q}{\mathbb Q}
+\title{\vspace{-34pt}Smooth laws and extreme values for\\consecutive prime bias coefficients\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence: \href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{15 December 2026\vspace{-7pt}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bfseries\boldmath
+Lemke Oliver and Soundararajan asked about differentiability
+of the limiting distribution function of their secondary bias
+coefficient.
+We prove that it has an everywhere positive smooth density, with
+characteristic function bounded by $\exp(-c|t|/\log |t|)$ for
+large $|t|$. The same conclusions hold for the Fourier transform
+of Dedekind sums and the continuous normalized error for the
+summatory totient. We prove joint decay even after conditioning
+on the real coordinate of a common sawtooth model. For the bias
+coefficient and the Dedekind transform we obtain matching
+double-exponential tail bounds and the full conjectured leading
+constant in the lower bound for the maximum. We also identify
+the deterministic correction needed when changing the prime
+modulus. No conjecture on the occurrence of consecutive primes
+is assumed.
+\end{abstract}
+{\raggedright\noindent\textbf{Keywords}\quad Consecutive prime
+biases, Dedekind sums, Euler's totient, sawtooth functions,
+limiting distributions, quasianalyticity.\par}
+
+\section{Results}
+
+Let $q$ be an odd prime. Following Lemke Oliver and Soundararajan
+\cite[(1.2)--(1.5)]{LOS}, write
+\begin{align}
+ A_{q,\chi}&=\prod_{p\ne q}
+       \left(1-\frac{(1-\chi(p))^2}{(p-1)^2}\right),\notag\\
+ C_q(k)&=\frac1{q-1}\sum_{\substack{\chi\bmod q\\\chi\ne\chi_0}}
+    \overline{\chi(k)}L(0,\chi)L(1,\chi)A_{q,\chi}.               \label{defc}
+\end{align}
+Here $\chi_0$ is principal. In the proposed asymptotic for
+consecutive primes in distinct reduced classes $a,b\bmod q$
+\cite{bias,LOS}, the secondary coefficient divided by $q$ is
+$C_q(b-a)+O(q^{-1/2}\log^2 q)$. This paper studies the
+coefficients themselves. The proposed asymptotic for prime
+counts remains conjectural.
+
+Put $e(x)=\exp(2\pi\mathrm i x)$ and let
+$\psi(x)=\{x\}-1/2$ off the integers, zero on them. We also study
+\begin{align}
+ D_q(k)&=\frac{\pi\mathrm i}{q}\sum_{a\bmod q}e(ak/q)
+       \sum_{v\bmod q}\psi(v/q)\psi(av/q),               \label{defd}\\
+ R(x)&=\frac1x\left(\sum_{n\le x}\ph(n)-\frac{3x^2}{\pi^2}
+                      -\frac{\ph(x)}2\right),\qquad x>0, \label{defr}
+\end{align}
+with $\ph$ Euler's function extended by zero to nonintegers.
+Thus $D_q=\pi\mathrm i\widehat s_q$ and $R$ denotes
+$\widetilde R$ in \cite{LOS}. The sampling conventions are
+uniform $1\le k<q$ and continuous uniform $0<x\le y$,
+respectively. All three quantities are real.
+
+\begin{theorem}\label{dens}
+As $q$ tends to infinity through primes and $y\to\infty$,
+the three limiting laws have everywhere positive, even, smooth
+densities. Each characteristic function satisfies
+\[
+ |\widehat\nu(t)|\le \exp(-c|t|/\log |t|)\qquad(|t|\ge t_0).
+\]
+The two modular statistics at the same $k$ have a joint limit
+with a smooth density and the same decay bound in Euclidean norm.
+The densities are quasianalytic. Theorem~\ref{joint} below gives
+a stronger conditional joint assertion in a common probability
+model.
+\end{theorem}
+
+Write $a_0=e^\gamma/2$ with $\gamma$ Euler's constant.
+\begin{theorem}\label{extreme}
+For either $V_q=C_q$ or $V_q=D_q$ and
+$1\le x\le\log\log q-\log\log\log q$ for sufficiently large $q$,
+\begin{equation}\label{twosided}
+ \exp(-C e^x)\le \Prob(V_q(k)\ge a_0 x)\le\exp(-c e^x).
+\end{equation}
+The lower estimate holds up to $x=\log\log q-C_1$ with an
+absolute constant $C_1$. In particular
+\begin{equation}\label{max}
+ \max_{1\le k<q} V_q(k)\ \ge\ a_0\log\log q-O(1).
+\end{equation}
+The same bounds hold with signs reversed. The limiting
+distributions satisfy \eqref{twosided} for all $x\ge1$.
+\end{theorem}
+
+The constants in the exponents in \eqref{twosided} are not
+identified. A matching upper estimate for the maximum remains
+open. For the totient we obtain the limiting upper bound
+\begin{equation}\label{totupper}
+ \lim_{y\to\infty}\Prob\left(|R|\ge(3e^\gamma/\pi^2)x\right)
+       \ll \exp(-c e^x)\qquad(x\ge1).
+\end{equation}
+We make no corresponding lower-tail claim for the totient.
+
+\begin{theorem}\label{drift}
+Let $q_1<q_2$ be primes, $2\le B<q_1/2$, and suppose
+$q_1\equiv q_2\bmod \lcm(1,\ldots,\lfloor B\rfloor)$.
+For $k$ uniform on $1,\ldots,q_1-1$, put
+$\Delta=k(1/q_1-1/q_2)$. Then
+\begin{align*}
+ \|C_{q_1}(k)-C_{q_2}(k)+\Delta\|_2
+    &\ll_\eps (q_2/q_1)^{1/2}B^{-1/2+\eps},\\
+ \|D_{q_1}(k)-D_{q_2}(k)-\zeta(2)\Delta\|_2
+    &\ll_\eps (q_2/q_1)^{1/2}B^{-1/2+\eps}.
+\end{align*}
+\end{theorem}
+
+\subsection{Comparison with earlier estimates}
+
+Lemke Oliver and Soundararajan \cite[Theorems 1.1--1.3]{LOS}
+established the limiting laws. The independent real shift in the
+model below already gives absolute continuity with a bounded
+density, as suggested by the unit-interval slopes in their
+Section 6. Our Fourier decay estimate applies even with
+that shift fixed. The discussion following their
+Theorem 1.1 asks about differentiability of the distribution
+function, the lower extreme with constant $e^\gamma/2$, and
+almost periodicity as the modulus varies. Their Theorem 1.2 has
+the same issues for the Dedekind transform. Their finite tail
+estimates for both modular problems give exponents between
+constant multiples of $e^x/x$ and $e^x\log x$ for
+$e\le x\le(1/2-\eps)\log\log q$, and their discussion
+also states the strengthened lower estimate $\exp(-A_3 e^x)$
+in that range. Their proved
+lower bound for the maximum has leading constant
+$e^\gamma/4-\eps$. Theorem~\ref{drift} specifies a comparison
+with aligned residues. When the ratio of moduli stays away
+from one the real drift cannot in general be discarded.
+
+The proof uses their mean-square truncation and the role of
+primes occurring in just one factor \cite[Lemma 2.3 and
+Proposition 3.1]{LOS}. Our main estimates are conditional on
+residues at many other primes. At one selected prime the
+sawtooth series still has bounded second moment and a
+nonvanishing Fourier coefficient. Multiplying the resulting
+contractions requires control of terms involving several
+selected primes at once. We use a related expansion to that for
+the absolutely convergent boundary errors in \cite[Section 10]{GS}.
+Here the series need not converge absolutely, and estimating all
+coefficients by absolute values at the outset loses the scale
+needed for quasianalyticity. For upper tails we instead control
+the entire part containing a large prime in a high moment.
+For lower tails we force the small divisors to agree by
+conditioning on a single progression.
+
+\section{The common probability model}\label{model}
+
+Let $H$ have Haar probability on the profinite integers $\hh$,
+and let $U$ be uniform on $[0,1]$ independently. Denote the
+least nonnegative residue of $H$ modulo $d$ by $[H]_d$, and set
+\begin{equation}\label{phi}
+ F_d=1-\frac{2[H]_d+1}{d},\qquad
+ Y_d=\frac{[H]_d+U}{d}-\frac12
+       =-\frac{F_d}2+\frac{U-1/2}{d}.
+\end{equation}
+Define $b$ multiplicatively by $b(1)=1$,
+$b(p)=1/(p-2)$ at odd primes, with $b$ zero off odd squarefree
+integers. Use the three sequences
+\[
+ w_1(d)=\ind_{2\mid d} b(d/2),\qquad
+ w_2(d)=1/d,\qquad w_3(d)=\mu(d)/d,
+\]
+taking $w_1=0$ at odd $d$. For large odd primes factorized
+out of $d$ the corresponding local weights are $b,1/d,\mu(d)/d$.
+The factor two in $w_1$ preserves the coupling at identical
+residues $k$. Put
+\[
+ Z_i=\sum_{d\ge1}w_i(d)F_d,\qquad
+ X_i=\sum_{d\ge1}w_i(d)Y_d,\qquad
+ A=2\prod_{p>2}(1-(p-1)^{-2}).
+\]
+
+\begin{theorem}\label{joint}
+For $Z=(Z_1,Z_2,Z_3)$, $t\in\R^3$ and $T=|t|$ sufficiently
+large,
+\begin{equation}\label{decay}
+ \left|\E\exp(\mathrm i t\cdot Z)\right|
+     \le\exp(-cT/\log T).
+\end{equation}
+In particular the bound with a possibly smaller $c$ holds for
+$(X_1,X_2,X_3)$ at every fixed $U$ in \eqref{phi}.
+\end{theorem}
+
+\subsection{Convergence and identification}
+
+The elementary estimates used throughout are
+\begin{equation}\label{coef}
+ |w_i(d)|\ll\frac{(\log\log(10d))^C}{d},\qquad
+ \sum_{P^+(d)\le z}|w_i(d)|\ll\log(2z),
+\end{equation}
+where $P^+$ denotes the largest prime factor, $P^+(1)=1$.
+For the first bound use $\prod_{p\mid d,\ p>2}p/(p-2)$,
+splitting at $\log(10d)$ and applying Mertens' estimate below
+that point and the bound on the number of prime divisors above.
+The second follows by the Euler products. For $r=(d,e)$,
+conditional on $H\bmod r$, the two residues modulo $d,e$ are
+independent uniform lifts. Their respective centered means are
+$(r/d)F_r,(r/e)F_r$, giving
+\[
+ \E F_d F_e=\frac{r^2-1}{3de}.
+\]
+It follows that each series defining $Z_i$ or $X_i$ converges
+in $L^2$, uniformly in the chosen value of $U$, with tail beyond
+$D$ of norm $O_\eps(D^{-1/2+\eps})$. Indeed on $M<d,e\le2M$,
+$\sum (d,e)^2\le\sum_{r\le2M}r^2(2M/r)^2\ll M^3$.
+Apply \eqref{coef} and sum the dyadic norms. The absolute bound
+on any block is $O(\log(2M))$, so interpolation gives convergence
+in every finite $L^p$ as well.
+
+Write $\overline d$ for inversion modulo $q$, and
+$A_q=A/(1-(q-1)^{-2})$. By \cite[Lemma 2.3]{LOS}, for
+$2\le D<q$ we have in the normalized $L^2$ norm over $k$
+\begin{align}
+ C_q(k)&=-A_q\sum_{d\le D}w_1(d)\psi(k\overline d/q)
+                 +O_{L^2,\eps}(D^{-1/2+\eps}),\notag\\
+ D_q(k)&=\sum_{d\le D}w_2(d)\psi(k\overline d/q)
+                 +O_{L^2,\eps}(D^{-1/2+\eps}).            \label{los}
+\end{align}
+The first use takes their cutoff $D/2$. Exactly,
+\begin{equation}\label{crt}
+ \psi(k\overline d/q)=
+     \frac{[-k q^{-1}]_d+k/q}{d}-\frac12,
+\end{equation}
+where the inverse on the right is modulo $d$. For any fixed
+list of $d$ the residues are jointly those of $-kq^{-1}$ modulo
+their least common multiple $l$. The restrictions
+$[-kq^{-1}]_l=h$ and $k/q\in I$ for an interval $I\subset[0,1]$
+select $q|I|/l+O(1)$ indices uniformly in $h$ and $q$. This shows
+that they and $k/q$ tend jointly to the residues of $H$ and $U$.
+Truncation thus gives the joint limit $(-A X_1,X_2)$.
+
+For the totient the limit is $-X_3$. For clarity we give a
+direct verification using \cite[Lemma 7.2]{LOS}.
+Away from integers, summing
+$\ph(n)=n\sum_{d\mid n}\mu(d)/d$ gives
+\[
+ R(x)=-\sum_{d\le x}\frac{\mu(d)}d\psi(x/d)
+   +\frac1{2x}\sum_{d\le x}\mu(d)(\{x/d\}^2-\{x/d\})
+   -\frac x2\sum_{d>x}\frac{\mu(d)}{d^2}.
+\]
+Put $N=y\exp(-c_0\sqrt{\log y})$ with $c_0>0$ small. On
+$y/\log^2 y\le x\le y$ the last two terms and the part of the
+first with $d>N$ are $o(1)$ uniformly. For the middle term
+$d\le N$ costs $O(N/x)$. On $[N,x]$ the fractional-part
+functions have variation $O(1+x/N)$, so partial summation
+with the classical bound $\sum_{d\le t}\mu(d)\ll
+t\exp(-c\sqrt{\log t})$ gives the assertion for small $c_0$.
+The last sum uses the same estimate.
+
+For a dyadic block $M<d\le2M\le2N$, Lemma 7.2 there gives
+an $L^2(0,y;\dd x/y)$ bound
+$O(\log y(M^{-1/2}+(M/y)^{1/4}))$ for the weighted sum,
+also with any subset retained. Summing from $y^{1/4}$ to $N$
+gives $o(1)$. Below $y^{1/4}$ each pair has period at most
+$de$, so its mean product differs from the model by $O(de/y)$
+by integrating full periods. After weighting this costs
+$O(y^{-1/2})$ in the second moment. Hence the tail beyond
+a fixed cutoff can be made arbitrarily small in probability.
+The fixed sum converges by periodicity to the model since
+$\lfloor x\rfloor$ modulo a fixed common period and $\{x\}$
+tend jointly to independent uniform coordinates. This proves
+the identification.
+
+\begin{proof}[Proof of Theorem~\ref{drift}]
+Use \eqref{los} with $D=B$. Restricting the second modulus to
+the first sample increases the error norm by at most
+$O((q_2/q_1)^{1/2})$. The residues in \eqref{crt} are equal
+for $d\le B$, leaving exactly $\Delta/d$ in each difference.
+The tails of $\sum w_i(d)/d$ cost $O_\eps(B^{-1+\eps})$.
+Use
+\[
+ A\sum_d w_1(d)/d=1,\qquad
+ \sum_d w_2(d)/d=\zeta(2),\qquad
+ \sum_d w_3(d)/d=1/\zeta(2)
+\]
+by Euler products. Replacing $A_q$ by $A$ costs
+$O(q^{-2}\log(2B))$. This proves both formulas. For example,
+for each fixed integer $B$ one can take arbitrarily large prime
+pairs in the class one modulo the prescribed least common
+multiple with ratio tending to two, by the prime number theorem
+in fixed progressions. A diagonal choice with $B\to\infty$
+then has $\|\Delta\|_2\to1/(2\sqrt3)$.
+\end{proof}
+
+\section{Two estimates for the sawtooth sums}\label{two}
+
+\subsection{Primes appearing in only one factor}
+
+If $p\nmid d$, averaging over $H$ at $p$ alone yields
+\begin{equation}\label{private}
+ \E_p F_{p^e d}=p^{-e}F_d,\qquad
+ \E_p Y_{p^e d}=p^{-e}Y_d .
+\end{equation}
+This holds at every fixed $U$, by averaging the uniform lifts.
+The following form of the resulting moment bound permits arbitrary
+size restrictions on the summation.
+
+\begin{lemma}\label{mark}
+Fix one of the weights $w_i$. Let $B_d=F_{Qd}$ or $Y_{Qd}$
+for a positive integer $Q$ supported on primes at most $Z$.
+One may fix $H\bmod Q$ and any further prime coordinates at
+primes at most $Z$. Suppose the finite coefficients satisfy
+$|a_d|\le |w_i(d)|d^\alpha$, where $0\le\alpha\le 1/4$ and
+$\alpha\log Z=O(1)$. For $v\ge1$ and integers $r\ge1$ with
+$rv Z^{-1+\alpha}$ sufficiently small,
+\begin{equation}\label{markbound}
+ \left\|\sum_{P^+(d)>Z} a_d B_d\right\|_{2r}
+ \ll \frac{\log(2Z)}v
+       \exp\left(Crv^2 Z^{-1+2\alpha}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expand the $2r$-th moment. A prime $p>Z$ dividing just one of the
+indices $d_j$ gives a factor $p^{-\ord_p(d_j)}$ by
+\eqref{private}. Integrate out all such primes and bound the
+remaining product by one. Mark each pair $(j,p)$ with $p>Z$
+dividing $d_j$ by a factor $v$. There are at least $2r$ marks.
+After division by $v^{2r}$ and taking absolute values, drop the
+size and support restrictions to bound the sum by an Euler product.
+For $w_1$ first write $d_j=2d'_j$.
+
+Primes up to $Z$ cost $(C\log(2Z))^{2r}$, since
+$\sum_{p\le Z}(p^\alpha-1)/p\ll1$ by partial summation.
+For $p>Z$ the local bound is
+\[
+ 1+O(rv p^{-2+\alpha})+
+ \sum_{j=2}^{2r}\binom{2r}j(Cv p^{-1+\alpha})^j
+ \le 1+C' r^2v^2 p^{-2+2\alpha}.
+\]
+The term linear in $v$ uses the saving just proved. Sum over
+$p>Z$ even using all integers and take the $2r$-th root.
+\end{proof}
+
+\subsection{One free prime}
+
+Let $p$ be a large prime. Fix all other coordinates and $U$.
+For $(d,p)=1$ write $a=[H]_d$, so $[H]_{pd}=a+dj$ with $j$
+uniform modulo $p$. In particular $F_{pd}=F_p(j)+F_d/p$.
+Taking the Fourier transform in $[H]_p$ with normalized counting
+measure, for $z\ne0\bmod p$ one obtains
+\begin{equation}\label{onefour}
+ \widehat{F_{pd}}(z)=e(-za/p)\frac{2}{p(1-e(-zd/p))}.
+\end{equation}
+This follows by summing $j e(-zdj/p)$ as a differentiated
+geometric progression.
+
+\begin{lemma}\label{one}
+Let $D\le\exp(C\log^2 p)$ and $S=\sum_{d\le D,\ p\nmid d}
+a_d F_{pd}$. Suppose
+\[
+ |a_d|\ll(\log p)^C/d,\qquad
+ |a_d|\ll (\log\log(10d))^C/d\quad(d\le p^{1/3}).
+\]
+Then $\|S\|_{L^2(H_p)}\ll1$ uniformly in all other coordinates.
+If all $d\le M$ are omitted, $1\le M\le p^{1/3}$, this bound
+improves to $O(M^{-c}+p^{-c})$ for some $c>0$. Both estimates
+hold with $Y_{pd}$ in place of $F_{pd}$.
+\end{lemma}
+\begin{proof}
+The constant term is $O((\log p)^{C+2}/p)$. By \eqref{onefour}
+the nonconstant coefficient magnitudes are bounded by a constant
+times the multiplicative convolution on $\F_p^\times$ of weights
+$1/|k|$, $0<|k|\le p/2$, and the masses $|a_d|$ at $d^{-1}$
+modulo $p$. The summation relation is $z=k/d\bmod p$.
+Use counting norms. Both $\ell^1$ norms are bounded by a power
+of $\log p$. For $M_0=p^{1/3}$ the portion $|k|>M_0$ has
+$\ell^2$ norm $O(M_0^{-1/2})$. The portion $d>M_0$ has maximum
+residue mass
+\[
+ \ll(\log p)^C(M_0^{-1}+p^{-1}\log(2D))
+\]
+by summing over an arithmetic progression. Its $\ell^2$ norm
+is therefore $O(p^{-1/6}(\log p)^{C'})$. Young's inequality
+makes the discarded parts $O(p^{-c})$ in $\ell^2$.
+
+For $d,|k|\le M_0$, fractions equal modulo $p$ are equal over
+the rationals since $2M_0^2<p$. At a reduced fraction $a/b$,
+$b>0$, the bound is
+\[
+ \ll_\eps |a|^{-1} b^{-1+\eps}
+       \sum_{g\ge1,\ gb>M} g^{-2+\eps}
+\]
+when $d\le M$ is absent, with all $g$ allowed otherwise.
+In the first case insert $(gb/M)^{1/4}$, take $\eps<1/8$ and
+sum the squares over $a,b$. This proves both estimates by
+Parseval. For $Y_{pd}$ use \eqref{phi}.
+\end{proof}
+
+\section{Joint Fourier decay}\label{decayproof}
+
+We prove Theorem~\ref{joint}. Take $P=BT$ with $B$ a large
+constant, $m=\lfloor\kappa T/\log T\rfloor$ with $\kappa>0$
+small, and $D=\lfloor e^m\rfloor$. Choose any $m$ primes in
+$[P,2P]$, possible by the prime number theorem. Write $\cP$
+for this set. Truncate each $Z_i$ at $D$ at cost
+$O(TD^{-1/3})$ in the characteristic function. Condition on
+the coordinates outside $\cP$. Factor each index as $Qd$
+with $Q$ supported on $\cP$ and $d$ prime to $\cP$, the latter
+restriction indicated by a prime on a summation sign. Then
+\[
+ w_i(Qd)=a_i(Q)w_i(d),\qquad
+ (a_1(Q),a_2(Q),a_3(Q))=(b(Q),1/Q,\mu(Q)/Q).
+\]
+
+\subsection{An exceptional set independent of the selected primes}
+
+Put $Z_0=T^6$, $D_0=\exp(60(\log T)^2)$. Except for an event in
+the outside coordinates of probability $O(e^{-m})$, simultaneously
+for all $Q\le D$ as above, all residues modulo $Q$ and all $i$,
+\begin{equation}\label{good}
+ \left|\sum_{d\le D/Q}' w_i(d)F_{Qd}\right|\ll\log T,\qquad
+ \left|\sum_{D_0<d\le D/Q}' w_i(d)F_{Qd}\right|\ll T^{-1}.
+\end{equation}
+Indeed, terms with $P^+(d)\le Z_0$ have absolute sum
+$O(\log Z_0)$. Beyond $D_0$ insert $(d/D_0)^{1/\log Z_0}$,
+at cost $O(T^{-10}\log Z_0)$ by the same tilted Euler product
+as in Lemma~\ref{mark}. For the rest apply that lemma with
+$Z=Z_0$, $\alpha=0$, $r=m$, $v=\sqrt{Z_0/m}$. It gives
+norm $O((\log Z_0)\sqrt{m/Z_0})$ for each of the two sums,
+at fixed residues on $\cP$. Only the residue modulo $Q$ can
+matter since $d$ avoids $\cP$. Markov's inequality at $T^{-1}$
+and a union bound over at most $6D^2$ choices prove \eqref{good}.
+In particular we can average over all selected primes on the
+good set without changing their product law.
+
+\subsection{Nondegeneracy at a single prime}
+
+Fix good outside coordinates and put
+\[
+ S_i(p)=\sum_{d\le D/p}'w_i(d) F_{pd},\qquad p\in\cP.
+\]
+By \eqref{good} truncate at $D_0$, eventually less than $D/p$.
+Lemma~\ref{one} gives $\|S_i(p)\|_2\ll1$. For $j=1,2,4$ let
+$z_j$ be the inverse of $j$ modulo $p$, $jz_j=1+\lambda_j p$.
+Then uniformly in the conditioning
+\begin{equation}\label{rows}
+ \widehat S_i(p)(z_j)=
+ e(-\lambda_j[H]_j/j)\frac{j}{\pi\mathrm i}
+                  \sum_{j\mid d}\frac{w_i(d)}d+o(1).
+\end{equation}
+For fixed $d$ this follows from \eqref{onefour}. If $j\nmid d$
+the denominator apart from $p$ stays away from zero since
+$\lambda_j$ is a unit modulo $j$ for $j>1$. Otherwise
+$zd\bmod p$ at $z=z_j$ is $d/j\bmod p$, and the phase is
+$e(-\lambda_j[H]_j/j)e(-[H]_d/(jp))$. Each fixed $d$ eventually
+avoids $\cP$, and the tail estimate of Lemma~\ref{one} justifies
+passage to the sum.
+
+The three rows of sums in \eqref{rows} are independent. Row
+four has just the second entry nonzero. The first entry in row
+two equals that in row one and is positive. The third entries in
+rows one and two have opposite signs by the Euler factor at two.
+In fact its determinant is $1/(12A)$, since the ratios of row
+two to row one are $1,1/4,-1/3$ respectively, and the second
+entry of row four is $\zeta(2)/16$.
+Thus the matrix is invertible, uniformly after multiplication
+by the phases in \eqref{rows}.
+
+Write the truncated phase $t\cdot Z$ as a sum of $V_S$ grouped
+by the exact set $S\subseteq\cP$ of selected prime divisors.
+In $V_{\{p\}}$ the part with exponent at least two costs
+$O(T\log T/p^2)$ in supremum norm by \eqref{good}. The remaining
+part is $\sum_i t_i a_i(p)S_i(p)$, whose coefficient vector has
+Euclidean length comparable to $T/p$. Therefore
+\[
+ \|V_{\{p\}}\|_2\ll T/p,\qquad
+ \max_{j=1,2,4}|\widehat V_{\{p\}}(z_j)|\gg T/p .
+\]
+The norms and characters here use the full $p$-adic coordinate,
+lifting the indicated characters modulo $p$. By
+$|e^{\mathrm i x}-1-\mathrm i x|\le x^2/2$, choosing $B$
+large gives a nonconstant Fourier coefficient of
+$\exp(\mathrm i V_{\{p\}})$ of modulus $\gg T/p$.
+Bessel's inequality using this character and the constant yields
+\begin{equation}\label{contract}
+ \left|\E_p \exp(\mathrm i V_{\{p\}})\right|\le\rho<1
+\end{equation}
+for fixed $0<\rho<1$.
+
+\subsection{Interactions}
+
+For $|S|\ge2$, summing the exponents in \eqref{good} gives
+$\|V_S\|_\infty\ll T\log T(C/P)^{|S|}$. Expand the finite product
+\[
+ \prod_{|S|\ge2}\left(1+(\exp(\mathrm i V_S)-1)\right).
+\]
+For each chosen family of sets, every prime outside its union
+retains its independent contraction \eqref{contract}. Bound the
+other factors in absolute value, using $|\exp(\mathrm i x)-1|
+\le |x|$ on the interactions. Since the union size is at most
+the sum of the set sizes, the conditional modulus is bounded by
+\begin{align*}
+ \rho^m\prod_{|S|\ge2}(1+\rho^{-|S|}\|V_S\|_\infty)
+ &\le \rho^m\exp\left(O_B(T\log T\, m^2/P^2)\right)\\
+ &\le e^{-c m}
+\end{align*}
+for sufficiently small $\kappa$. This proves \eqref{decay} after
+adding the exceptional probability and the truncation error.
+
+\begin{proof}[Proof of Theorem~\ref{dens}]
+Use the identification in Section~\ref{model} and the affine
+relation \eqref{phi}. Integrating over $U$ preserves the bound
+since the conditional characteristic functions differ by phases.
+In every indicated dimension Fourier inversion gives a smooth
+density with directional derivatives of order $k\ge1$ bounded by
+\[
+ C^{k+1}(k\log(k+2))^k
+\]
+uniformly over unit directions. Indeed split the Fourier integral
+at $B_0 k\log(k+2)$ for large fixed $B_0$, and on successive
+dyadic blocks the decay is at least $\exp(-c' B_0 k\,2^j/(1+j))$
+for large $k$ at fixed $B_0$. This absorbs the geometric growth
+of the powers, and fixed small orders can be included by increasing
+$C$. For the Denjoy--Carleman criterion \cite[Theorem 3.6]{Rainer}
+use the log-convex sequence $M_k=k!\prod_{j=1}^k\log(e+j)$,
+which dominates $(k\log(k+2))^k$ up to an exponential factor by
+concavity of $\log(e+x)$ and Stirling's formula. This gives
+quasianalyticity on lines since $\sum_{k\ge2}1/(k\log k)$
+diverges. In particular a scalar density of the profinite
+law cannot vanish on an interval. Mixing with the independent
+uniform variable $U$ averages this density over an interval of
+positive length at every point, since each $\sum w_i(d)/d$
+is nonzero. Hence each mixed scalar density is everywhere
+positive. Symmetry follows by sending $(H,U)$ to $(-1-H,1-U)$.
+\end{proof}
+
+\section{A bounded remainder in high moments}\label{high}
+
+\begin{proposition}\label{rough}
+For $z$ sufficiently large put $\alpha=1/\log z$. Uniformly for
+arbitrary finitely supported real coefficients with
+$|a_d|\le d^\alpha|w_i(d)|$, any $i$, and $2\le r\le z$,
+\begin{equation}\label{roughest}
+ \left\|\sum_{P^+(d)>z}a_d Y_d\right\|_r\ll1 .
+\end{equation}
+This holds at any fixed $U$.
+\end{proposition}
+
+\begin{proof}
+Put $w=z\exp(\sqrt{\log z})$. For terms with $P^+(d)>w$
+apply Lemma~\ref{mark} at the next even moment, with $Q=1$,
+$Z=w$, $v=(w/z)^{1/4}$. The bound is $o(1)$ since
+$w^{2\alpha}=O(1)$ and $zv^2/w=o(1)$.
+
+For the remaining terms, those with at least two prime factors
+in $(z,w]$ counted with multiplicity have total absolute weight
+at most a constant times
+\[
+ (\log w)\left(\left(\sum_{z<p\le w}1/p\right)^2+
+                                      \sum_{p>z}p^{-2}\right)
+ \ll1.
+\]
+Indeed mark the two factors in the tilted Euler product, using
+$p^\alpha=O(1)$ and Mertens' estimate for the reciprocal sum.
+
+Condition now on all prime coordinates outside $(z,w]$. The
+sum with exactly one such factor is $\sum_{z<p\le w}S_p/p$
+with independent
+\[
+ S_p=\sum_{P^+(d)\le z} u_d Y_{pd},\qquad
+ u_d=p a_{pd},\qquad |u_d|\ll d^\alpha |w_i(d)|.
+\]
+Its summands satisfy $|S_p|\ll\log z$ by the tilted product
+and $|\E_p S_p|\ll(\log z)/p$ by \eqref{private}. Uniformly
+under the conditioning we claim
+\begin{equation}\label{expone}
+ \Prob_p(|S_p|>v)\ll \exp(-c_1v),\qquad v\ge0.
+\end{equation}
+Discard $d>D=z^{4\log\log z}$ at deterministic cost $O(1)$
+by inserting $(d/D)^\alpha$ and using the product with
+$2\alpha$. Up to $D$ the coefficients meet Lemma~\ref{one}
+since $D^\alpha=(\log z)^4$ and $p^{\alpha/3}=O(1)$.
+Terms up to $M\le p^{1/3}$ cost $O(\log(2M))$ in supremum norm
+by \eqref{coef}. For $v$ larger than a fixed constant take
+$M=\exp(c_2 v)$ with $c_2$ so small that throughout the nonempty
+tail range $M\le p^{1/3}$ and the discarded and initial parts
+together cost at most $v/2$. Apply the tail estimate of
+Lemma~\ref{one} and Chebyshev's inequality to prove \eqref{expone}.
+
+The centered conditional moment generating function is thus
+at most $\exp(C s^2)$ for $|s|\le c_3$, by Taylor expansion and
+the uniform exponential moment. Multiply at $s=\pm c_3 z/p$.
+The sum of these squared parameters is $O(z)$ and the total
+mean of $\sum S_p/p$ is $O((\log z)/z)$. The resulting
+two-sided tail at $v$ is $O(\exp(-c_4 z v))$ above a fixed
+absolute constant. Integration gives a bounded $r$-th norm for
+$r\le z$, as required.
+\end{proof}
+
+\subsection{Limiting tails}
+
+For $i=1,2,3$ let $b_i=A,1,1$ respectively and
+$\beta_i=a_0,a_0,3e^\gamma/\pi^2$. By Mertens' product
+estimate with additive error $O(1)$,
+\begin{equation}\label{smoothprod}
+ \frac{b_i}2\sum_{P^+(d)\le z}|w_i(d)|
+            =\beta_i\log z+O(1).
+\end{equation}
+For $w_1$ use
+$(1-(p-1)^{-2})(1+1/(p-2))=(1-1/p)^{-1}$
+for odd primes, with the factor two from $A$. For $w_3$ use
+$\prod_{p\le z}(1+1/p)=\prod_{p\le z}(1-p^{-2})/(1-p^{-1})$.
+Choose $z=\exp(x-K)$ with $K$ a sufficiently large fixed
+constant. The smooth part is bounded by \eqref{smoothprod}
+since $|Y_d|\le1/2$. Proposition~\ref{rough} in an even moment
+comparable with $z$ and Markov's inequality give
+\[
+ \Prob(|b_i X_i|\ge\beta_i x)\ll\exp(-c e^x).
+\]
+Here one passes to the series by the finite moment convergence or
+Fatou's lemma. Adjust the implied constant on a bounded range of
+$x$. This proves \eqref{totupper}.
+
+\section{Finite tails and large values}\label{finite}
+
+\subsection{Upper bound at prime moduli}
+
+For a tuple of $r$ actual denominators $d_j<q$ with least common
+multiple $M<q$, \eqref{crt} shows
+\begin{equation}\label{tuple}
+ \left|\E_k\prod_{j=1}^r\psi(k\overline{d_j}/q)
+       -\E\prod_{j=1}^r Y_{d_j}\right|
+       \ll (1+r) M/q .
+\end{equation}
+On each residue class modulo $M$, $k/q$ runs through a grid of
+step $M/q$. The product on the real interval has supremum at
+most one and Lipschitz constant at most $r$. The sum of the
+Riemann errors and mass rounding errors proves \eqref{tuple}.
+
+Retain $z=\exp(x-K)$, where we may increase $K$. It suffices to
+consider large $z$ and $z\log z\le c_5\log q$ for a sufficiently
+small absolute $c_5$. This includes the upper range in
+Theorem~\ref{extreme} by the choice of $K$. Truncate
+\eqref{los} at $D=\exp(z)$, at cost $O(\exp(-c z))$ in
+exceptional probability for error greater than one. Replacing
+$A_q$ by $A$ costs $o(1)$ pointwise on the truncated sum.
+Bound terms with $P^+(d)\le z$ by \eqref{smoothprod}.
+
+Split the remaining sum into blocks
+$z^j<d\le z^{j+1}$, $1\le j\le z/\log z$, cutting also at $D$.
+The model norm of the $j$-th block at every order $2\le r\le z$
+is $O(e^{-j})$ by Proposition~\ref{rough}, since multiplying
+its coefficients by $e^j$ is permitted. Choose an even integer
+$r_j\asymp z/j$ with a small fixed constant, for instance the
+largest even integer at most $z/(4j)$ for large $z$.
+By \eqref{tuple} the two $r_j$-th moments of the original
+block differ by
+\[
+ \ll q^{-1}(1+r_j) z^{(j+1)r_j}
+                 (C\log(2D))^{r_j}\ll q^{-1/2}.
+\]
+Indeed the common period divides the product and
+$r_j(j+1)\log z=O(z\log z)$. At threshold $K_1e^{-j/2}$ with
+$K_1$ sufficiently large, Markov gives exceptional probability
+$O(e^{-c z})$ in each block. The comparison error multiplied by
+$e^{jr_j/2}$ is still negligible. Sum the geometric thresholds
+and exceptional probabilities and choose $K$ large enough to
+absorb all bounded errors in $\beta_i K$. This proves the upper
+bound. For bounded $x\ge1$ symmetry lets us decrease the constant
+in the exponent.
+
+\subsection{A progression supporting large values}
+
+Now put $z=\exp(x+K)$, $M=\lcm(1,\ldots,\lfloor z\rfloor)$,
+where $K$ will again be a sufficiently large constant. Take
+$z\le c_6\log q$ with $c_6$ small enough that $M\le q^{1/16}$
+by the prime number theorem. Restrict to the event $E$ that
+$M\mid k$. Average $C_q$ and $-D_q$ on this progression,
+truncating \eqref{los} at $D=q^{1/4}$. The conditional norm of
+the error is $O_\eps(\sqrt M D^{-1/2+\eps})=o(1)$. For each
+retained denominator $d$ the conditional mean of
+$-\psi(k\overline d/q)$ is
+\begin{equation}\label{prog}
+ \frac{(d,M)-1}{2d}+O(dM/q).
+\end{equation}
+Indeed, writing $k=Ml$, the residue in \eqref{crt} takes
+each multiple of $(d,M)$ modulo $d$ once per period
+$d/(d,M)$ of $l$, and the average of $k/q$ is $1/2+O(M/q)$.
+The total weighted error is $o(1)$ by \eqref{coef}.
+
+The two coefficient sequences here are nonnegative.
+Keep just $d\mid M$ in the positive gcd term, losing at most
+a constant from the full $1/d$ term. Every twice-odd-squarefree
+denominator supported on primes up to $z$ divides $M$, and
+\[
+ \sum_{d\mid M}\frac1d
+   =\prod_{p\le z}(1-1/p)^{-1}+O(1).
+\]
+Indeed the omitted local tails have relative sum
+$O(z^{-1/2})$ by splitting at $\sqrt z$ and using
+$p^{-\lfloor\log z/\log p\rfloor-1}<1/z$ below it.
+It follows from \eqref{smoothprod} that both conditional means
+are at least $a_0\log z-O(1)$.
+
+For $K$ large, either signed variable $V$ considered here
+therefore has conditional mean at least $a_0 x+1$. Its
+unconditional second moment is bounded by \eqref{los} with a
+fixed cutoff. Thus
+\[
+ \Prob(E)\le\E\big[(V-a_0 x)_+\ind_E\big]
+       \le \|V\|_2\,\Prob(V>a_0 x)^{1/2}.
+\]
+Since $\Prob(E)\gg1/M$ and $\log M=O(z)$, this gives the lower
+bound through $x=\log\log q-C_1$. Both modular variables are
+odd under $k\mapsto q-k$. The limiting estimates follow at
+each $x$ by continuity, and the same progression gives
+\eqref{max}. This completes Theorem~\ref{extreme}.
+
+We can make the additive loss in \eqref{max} explicit in the
+limit. Fix $0<\delta<1/2$ and take $z=(1/2-\delta)\log q$,
+$D=\sqrt q$, so $M=q^{1/2-\delta+o(1)}$. Restrict further to
+$0<k\le q/\log q$. The conditional truncation error is
+$O_\eps(\sqrt{M\log q}\,D^{-1/2+\eps})=o_\delta(1)$ for small
+$\eps$. In \eqref{prog} the mean is now
+\[
+ \frac{(d,M)}{2d}+O\left(\frac1{d\log q}+
+                                      \frac{d M\log q}q\right)
+\]
+by the same residue count. The summed error is $o_\delta(1)$.
+All divisors of $M$ fit under the cutoff. The prime number theorem
+with classical error gives additive $o(1)$ in the Mertens
+product used in \eqref{smoothprod}. The two conditional means
+are therefore at least $a_0\log z-o_\delta(1)$. Letting
+$\delta\downarrow0$ after taking a lower limit gives
+\[
+ \liminf_{q\to\infty}
+   \big(\max_k V_q(k)-a_0\log\log q\big)\ge -a_0\log 2 .
+\]
+
+\section{A quantitative comparison}\label{quantitative}
+
+\begin{corollary}\label{rate}
+The Kolmogorov distance from the limiting law is
+$O(1/\log q)$ for each modular statistic and
+$O(1/\log y)$ for the continuous totient statistic.
+\end{corollary}
+\begin{proof}
+Write $Q=q$ or $y$, $D=(\log Q)^8$ and let $z=c\log Q$,
+$M=\lcm(1,\ldots,\lfloor z\rfloor)\le Q^{1/8}$.
+Truncate both laws at $D$ with common constant factors.
+The $L^1$ errors are $O((\log Q)^{-3})$ by Section~\ref{model}
+and \eqref{los}. For clarity, in the totient estimate there
+one can take $x\ge y/\log^6 y$ with the same exponentially
+small errors for the long sums. The smaller interval costs
+$O((\log y)^{-5})$ by the elementary $O(\log(2y))$ bound on
+$R(x)$ and the truncated sum. For $D<d\le y^{1/4}$ the covariance
+and period argument there gives the asserted bound.
+
+Write the truncated statistic as $V+W$, grouping actual
+denominators dividing $M$ in $V$. Let $r$ be even of size
+$c'\log Q/\log\log Q$ for sufficiently small $c'>0$.
+We claim in the model that $\|W\|_r\ll1/\log z$. The prime-power
+omissions with $P^+(d)\le z$ cost $O(\log z/\sqrt z)$ by the
+estimate following \eqref{prog}. To sharpen Proposition~\ref{rough}
+for the rest, set $w=z(\log z)^8$. Lemma~\ref{mark} at
+$v=(\log z)^2$, $\alpha=0$, gives $O(1/\log z)$ above $w$.
+Repeated primes in $(z,w]$ cost $O((\log z)/z)$ by absolute
+summation. Terms with at least three distinct primes in this
+interval and none larger cost
+$O((\log z)(\log\log z/\log z)^3)=O(1/\log z)$.
+
+For exactly one prime in this interval the same proof of
+\eqref{expone} applies. At parameter $\pm c_3 z$ for the
+centered sum the logarithm of its moment generating function is
+$O(z/\log z)$ by $\sum_{p>z}p^{-2}\ll1/(z\log z)$.
+The total mean is $O((\log z)/z)$. Beyond $C/\log z$ the tail
+is therefore $O(\exp(-c z v))$ at height $v$, for large $C$.
+This gives norm $O(1/\log z)$ since $r\ll z/\log z$.
+
+For exactly two primes $p<l$ in the interval, hold $l$ fixed
+and extract the factor $1/l$ from the weights, at bounded
+additional cost in the local coefficient. Conditional on
+$a=[H]_l$, write $H'=(H-a)/l$, $U'=(a+U)/l$. Then
+$Y_{lpd}(H,U)=Y_{pd}(H',U')$ and the other prime coordinates
+of $H'$ remain independent Haar. Use the one-prime bound for
+$p<l$ and sum by the triangle inequality over $l$ with weight
+$1/l$. This proves the claim. It holds in the finite law too
+by \eqref{tuple}, with moment error
+$O((1+r)D^r(C\log(2D))^r/Q)\ll Q^{-1/2}$, negligible even
+after taking the $r$-th root for $c'$ small. For real $x$ use
+full periods and an incomplete period of length at most $D^r$.
+
+For $|t|\le c'' r\log z$, Taylor expand $\exp(\mathrm i t W)$ to
+degree $r-1$ in both laws, keeping $\exp(\mathrm i t V)$ intact.
+The remainders cost $O((C|t|/(r\log z))^r)$ by Taylor's integral bound.
+In the $j$-th term the common period is at most $M D^j$ and
+the Lipschitz constant on a residue class in the real coordinate
+is $O(1+r+|t|)$ before multiplication by the coefficients,
+since the slopes of $V$ are bounded by absolute summation.
+Thus the comparison errors at $j\ge1$ sum to at most
+\[
+ \ll\frac{M(1+r+|t|)}{Q}\sum_{1\le j<r}
+          \frac{(C|t|D\log(2D))^j}{j!}\ll |t|Q^{-1/2}.
+\]
+For $j=0$ subtract one first to get the same bound, using
+$|V|\ll\log(2D)$. The truncation errors contribute
+$O(|t|(\log Q)^{-3})$. By the standard Esseen smoothing
+inequality \cite{Esseen}, the Kolmogorov distance is bounded
+by a constant times $1/(r\log z)$ plus the integral of the characteristic
+function difference divided by $|t|$ up to $c''r\log z$, since the
+limit has a bounded density. Choosing $c''$ small proves the claim.
+\end{proof}
+
+
+\section{Two further error distributions}\label{divisor}
+
+\subsection{Integer sampling}
+
+For the Erd\H{o}s--Shapiro error \cite{ES}
+\[
+ E(n)=\sum_{d\le n}\frac{\ph(d)}d-\frac{6n}{\pi^2},
+\]
+sample $n$ uniformly up to a growing bound. The limit has a
+smooth quasianalytic density and satisfies the characteristic
+function estimate in Theorem~\ref{dens}. Indeed it is the
+law of $-X_3$ at $U=0$ in \eqref{phi}. To check this endpoint,
+use the mean-square estimate in \cite[Example 2]{Lau02} for the
+same error at real $x$ and the truncation
+$-\sum_{d\le N}\mu(d)(\{x/d\}-1/2)/d$. The limsup normalized
+mean-square error is $O(1/N)$. On each $[n,n+1)$ the difference
+has slope $-6/\pi^2+\sum_{d\le N}\mu(d)/d^2=O(1/N)$.
+Its value at $n$ is the right limit, so the same bound follows
+at integers. Use periodicity for fixed $N$, then $L^2$
+convergence in the model. This application uses the right
+limit of the ramp at the integers, independently of the
+midpoint convention in \eqref{defr}.
+
+\subsection{Generalized divisor errors}
+
+For $1/2<s<1$ put $\sigma_{-s}(n)=\sum_{d\mid n}d^{-s}$ and
+\[
+ \Delta_{-s}(x)=\sum_{n\le x}\sigma_{-s}(n)
+ -\zeta(1+s)x-\frac{\zeta(1-s)}{1-s}x^{1-s}
+ +\tfrac12\zeta(s).
+\]
+At $s=1$ the last two terms are interpreted together as
+$(\log(2\pi x)+\gamma)/2$. Lau \cite{Lau01} proves continuity
+with a H\"older estimate for these limiting distribution
+functions. We obtain the following joint regularity.
+
+\begin{theorem}\label{lau}
+For any finite list of distinct $s$ in $(1/2,1]$, the limiting
+joint law of the errors $\Delta_{-s}$ at the same uniformly
+sampled real argument in $[1,y]$ has a $C^\infty$ density.
+Its characteristic function decreases faster than every power.
+\end{theorem}
+
+\begin{proof}
+By \cite[Lemma 3.1]{Lau01}, on $[T,2T]$ the average square
+error of approximation by $-\sum_{d\le N}d^{-s}\psi(x/d)$
+is $O_s(N^{1-2s}+T^{1/2-s}\log T)$ for $N\le\sqrt T$.
+Use dyadic decomposition, then periodicity at fixed $N$, to
+obtain the joint limit with entries $-\sum d^{-s}Y_d$.
+The $L^2$ convergence follows just as in Section~\ref{model},
+with squared dyadic bound $O_s(M^{1-2s})$. At $s=1$ this gives
+the same marginal law as $D_q$ in the limit by symmetry.
+
+Write $s_*=\min s>1/2$. We establish rapid decay for the
+centered sums $\sum d^{-s} F_d$, which suffices by \eqref{phi}.
+The following tail estimate replaces \eqref{good}. Let
+$0<\eta<s_*-1/2$ and fix an integer $r\ge1$. For any finite set
+of $d>M$ avoiding a specified set of primes, and any $Q$
+supported on those primes, at fixed residues on those primes
+we have
+\begin{equation}\label{weakweight}
+ \left\|\sum_{d>M}' d^{-s} F_{Qd}\right\|_{2r}
+            \ll_{r,\eta,s_*} M^{-\eta}.
+\end{equation}
+The prime indicates the specified finite set of allowed indices.
+Indeed expand, integrate private primes as in \eqref{private},
+take absolute values and insert $(d/M)^\eta$ for each index.
+The remaining local bound at each allowed prime is
+$1+O_{r,s_*,\eta}(p^{-1-s_*+\eta}+p^{-2s_*+2\eta})$.
+The product converges, uniformly in $Q$ and the fixed residues.
+
+For phase parameters $t_s$ let $P=\max_s |t_s|^{1/s}$.
+Fix any target $P^{-A_1}$ for the Fourier bound. Truncate at
+$D=P^{K_1}$ for $K_1$ sufficiently large, by the $L^2$ estimate.
+Select $m=\lceil K_2\log P\rceil$ primes in $[BP,2BP]$ with
+$B$ large fixed and $K_2$ to be chosen. As in
+Section~\ref{decayproof}, factor each index as $Qd$.
+Apply \eqref{weakweight} with $M=P^{1/5}$ to the inner
+sums over $M<d\le D/Q$ off the selected primes. By Markov at
+$M^{-\eta/2}$ and a union bound over $O(D^2)$ choices of
+$Q$, residues and coordinates, with $r$ sufficiently large,
+the tails are simultaneously $O(M^{-\eta/2})$ outside a set
+of outside probability $O(P^{-A_1})$. All inner sums are
+therefore bounded by $O(M)$ in supremum norm there.
+
+At a single selected $p$ use \eqref{onefour} for $d\le M$.
+Discard $|k|>p^{1/3}$ at $L^2$ cost
+$O(p^{-1/6}\sum_{d\le M}d^{-s})=o(1)$.
+The constant term is $O(M/p)$. The remaining fractions lift
+from congruences to equalities as in Lemma~\ref{one}. At a
+reduced fraction $a/b$ the bound is
+$O(|a|^{-1}b^{-s}\sum_{g\ge1}g^{-1-s})$, square summable since
+$s>1/2$. Hence the conditional second moments of the inner sums
+are bounded. At fixed test frequencies $j^{-1}\bmod p$ the
+calculation \eqref{rows} now gives, up to the nonzero row factor
+and phase there, entries
+\[
+ \sum_{j\mid d}d^{-1-s}=j^{-1-s}\zeta(1+s).
+\]
+Indeed in the retained range $k\equiv d/j\pmod p$ forces
+$jk=d$ for large $p$ with $j$ fixed. The terms then have a
+summable majorant $O_j(d^{-1-s})$, and the discarded Fourier
+part is $o(1)$ at each frequency by its $L^2$ bound. This
+justifies the limit uniformly on the good outside set.
+Choose $j=1,2,4,\ldots$ through as many powers of two as there
+are coordinates. The resulting Vandermonde matrix is invertible.
+The vector $(t_s p^{-s})_s$ has maximum modulus between
+$(2B)^{-1}$ and $B^{-s_*}$. The higher powers of $p$ in this
+part of the phase cost $O_B(MP^{-s_*})=o(1)$. The linearization
+error for the exponential is bounded by a constant times the
+square of the vector norm plus $o(1)$. Choosing $B$ large gives
+a contraction $\rho<1$ just as in \eqref{contract}.
+
+The interaction sum in the exponent, with the factors
+$\rho^{-|S|}$, is now $O_B(Mm^2P^{-s_*})=o(1)$ by summing
+$\sum_s |t_s|M(C(BP)^{-s})^{|S|}$ over $|S|\ge2$. Choose
+$K_2$ large enough that $\rho^m\le P^{-A_1}$. This proves
+arbitrary polynomial decay since $P\ge\max_s |t_s|$ when the
+latter is large. Fourier inversion completes the proof.
+\end{proof}
+
+\section*{Reproducibility and acknowledgements}
+
+The \href{https://github.com/Kohze/prime-bias-sawtooth/releases/tag/v1.0.0}
+{versioned repository at \texttt{Kohze/prime-bias-sawtooth}}
+contains the manuscript and exact finite checks of the
+normalizations, progression identities, Fourier coefficients
+and prime factor calculations. These tests complement the
+analytic proofs.
+
+OpenAI models assisted with mathematical development, drafting
+and verification. The authors take responsibility for the manuscript.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{Esseen} C.-G. Esseen,
+Fourier analysis of distribution functions. A mathematical study of
+the Laplace--Gaussian law,
+\emph{Acta Math.} \textbf{77} (1945), 1--125.
+\bibitem{GS} R. Gounder and S. Schmidt,
+Power divisors of integer determinants and boundary terms in boxes.
+\href{https://github.com/Kohze/power-divisors-determinants/releases/tag/v1.0.0}
+{Preprint, version 1.0.0 (2026)}.
+\bibitem{bias} R. J. Lemke Oliver and K. Soundararajan,
+Unexpected biases in the distribution of consecutive primes,
+\emph{Proc. Natl. Acad. Sci. USA} \textbf{113} (2016).
+\href{https://doi.org/10.1073/pnas.1605366113}{doi:10.1073/pnas.1605366113}.
+\bibitem{LOS}
+R. J. Lemke Oliver and K. Soundararajan,
+The distribution of consecutive prime biases and sums of sawtooth random variables,
+\emph{Math. Proc. Cambridge Philos. Soc.} \textbf{168} (2020), 149--169.
+\href{https://doi.org/10.1017/S0305004118000592}{doi:10.1017/S0305004118000592}.
+
+Numbering follows \href{https://arxiv.org/abs/1709.06168}{arXiv:1709.06168v1}.
+\bibitem{ES}
+P. Erd\H{o}s and H. N. Shapiro,
+The existence of a distribution function for an error term related to the Euler function,
+\emph{Canad. J. Math.} \textbf{7} (1955), 63--75.
+\href{https://doi.org/10.4153/CJM-1955-009-5}{doi:10.4153/CJM-1955-009-5}.
+
+\bibitem{Lau01}
+Y.-K. Lau,
+On the limiting distribution of a generalized divisor problem for the case $-1\le a<-1/2$,
+\emph{Acta Arith.} \textbf{98} (2001), 237--244.
+\href{https://doi.org/10.4064/aa98-3-3}{doi:10.4064/aa98-3-3}.
+
+\bibitem{Lau02}
+Y.-K. Lau,
+On the existence of limiting distributions of some number-theoretic error terms,
+\emph{J. Number Theory} \textbf{94} (2002), 359--374.
+\href{https://doi.org/10.1006/jnth.2001.2734}{doi:10.1006/jnth.2001.2734}.
+
+\bibitem{Rainer}
+A. Rainer,
+Ultradifferentiable extension theorems: A survey,
+\emph{Expo. Math.} \textbf{40} (2022), 679--757.
+\href{https://doi.org/10.1016/j.exmath.2021.12.001}{doi:10.1016/j.exmath.2021.12.001}.
+\end{thebibliography}
+\end{document}
